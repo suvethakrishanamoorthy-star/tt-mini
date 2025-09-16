@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Staff Timetables</title>
+  <link rel="stylesheet" href="./staff.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    
+    <div class="logo">👩‍🏫 Staff Timetables</div>
+    <ul class="nav-links">
+      <li><a href="./tt.html">Class Timetable</a></li>
+     <li><a href="./main.html">Home</a></li>
+    </ul>
+    <button id="toggleMode">🌙</button>
+  </nav>
+
+  <section class="section">
+    <h2>📋 Weekly Faculty Timetables</h2>
+
+    <!-- Repeat this block for each staff member -->
+    <div class="staff-block">
+      <h3>Dr. A. Suresh</h3>
+      <table class="staff-table">
+        <thead>
+          <tr id="c1">
+            <th>Day</th>
+            <th>I</th><th>II</th><th>III</th><th>IV</th><th>V</th><th>VI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Monday</td><td>DBMS</td><td>Free</td><td>Free</td><td>DBMS</td><td>Free</td><td>Free</td></tr>
+          <tr><td>Tuesday</td><td>DBMS</td><td>DBMS</td><td>Free</td><td>Free</td><td>Free</td><td>Free</td></tr>
+          <tr><td>Wednesday</td><td>Free</td><td>Free</td><td>Free</td><td>DBMS</td><td>DBMS</td><td>DBMS</td></tr>
+          <tr><td>Thursday</td><td>DBMS</td><td>DBMS</td><td>Free</td><td>Free</td><td>Free</td><td>Free</td></tr>
+          <tr><td>Friday</td><td>Free</td><td>Free</td><td>DBMS</td><td>DBMS</td><td>Free</td><td>Free</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="staff-block">
+      <h3>Dr. D. Rajasewari</h3>
+      <table class="staff-table">
+        <thead>
+          <tr id="c1">
+            <th>Day</th><th>I</th><th>II</th><th>III</th><th>IV</th><th>V</th><th>VI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Monday</td><td>AI</td><td>AI</td><td>Free</td><td>Free</td><td>AI</td><td>VE</td></tr>
+          <tr><td>Tuesday</td><td>AI</td><td>AI</td><td>VE</td><td>Free</td><td>Free</td><td>VE</td></tr>
+          <tr><td>Wednesday</td><td>Free</td><td>AI</td><td>AI</td><td>AI</td><td>Free</td><td>Free</td></tr>
+          <tr><td>Thursday</td><td>AI</td><td>Free</td><td>AI</td><td>AI</td><td>Free</td><td>VE</td></tr>
+          <tr><td>Friday</td><td>Free</td><td>Free</td><td>VE</td><td>Free</td><td>AI</td><td>VE</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="staff-block">
+      <h3>Mrs. M. Sneha</h3>
+      <table class="staff-table">
+        <thead>
+          <tr id="c1">
+            <th>Day</th><th>I</th><th>II</th><th>III</th><th>IV</th><th>V</th><th>VI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Monday</td><td>SE</td><td>SE</td><td>SE</td><td>DBMS LAB</td><td>DBMS LAB</td><td>Free</td></tr>
+          <tr><td>Tuesday</td><td>SE</td><td>SE</td><td>Free</td><td>Free</td><td>Free</td><td>Free</td></tr>
+          <tr><td>Wednesday</td><td>DBMS LAB</td><td>DBMS LAB</td><td>SE</td><td>Free</td><td>Free</td><td>Free</td></tr>
+          <tr><td>Thursday</td><td>Free</td><td>SE</td><td>SE</td><td>SE</td><td>Free</td><td>Free</td></tr>
+          <tr><td>Friday</td><td>SE</td><td>Free</td><td>SE</td><td>Free</td><td>Free</td><td>Free</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- You can continue with more staff blocks below -->
+
+  </section>
+<script>
+  const toggleBtn = document.getElementById('toggleMode');
+  toggleBtn.onclick = () => {
+    document.body.classList.toggle('dark');
+    toggleBtn.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+  };
+</script>
+
+
+</body>
+</html>
+
+
+
+
+
+
+

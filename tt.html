@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>III B.Sc. CS B - Class Timetable</title>
+  <link rel="stylesheet" href="./tt.css">
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d47a1">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo">📘 III B.Sc. CS B</div>
+    <button id="toggleMode">🌙</button>
+  </nav>
+
+  <section class="section">
+    <h2>📅 Class Timetable - Odd Semester</h2>
+
+    <!-- Timetable Table -->
+    <table>
+      <thead>
+        <tr>
+          <th>Day</th>
+          <th>I<br>(9:45–10:35)</th>
+          <th>II<br>(10:35–11:25)</th>
+          <th>III<br>(11:40–12:30)</th>
+          <th>IV<br>(1:30–2:20)</th>
+          <th>V<br>(2:20–3:10)</th>
+          <th>VI<br>(3:20–4:10)</th>
+        </tr>
+      </thead>
+      <tbody id="timetable">
+        <!-- Filled by JavaScript -->
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Substitute Suggestions -->
+  <section id="suggestionBox" class="section" style="display:none;">
+    <h3>👥 Suggested Substitute Teachers</h3>
+    <ul id="subList"></ul>
+  </section>
+
+  <script>
+    const toggle = document.getElementById('toggleMode');
+    toggle.onclick = () => {
+      document.body.classList.toggle('dark');
+      toggle.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+    };
+
+    const timetableData = {
+      Monday:    ["AI", "CRYPT", "DBMS", "DBMS LAB", "SE", "VE"],
+      Tuesday:   ["AI", "SE", "CRYPT", "DBMS", "SE", "VE"],
+      Wednesday: ["DBMS LAB", "AI", "PT", "PR", "SE", "DBMS"],
+      Thursday:  ["CRYPT", "DBMS", "SE", "DBMS LAB", "DBMS LAB", "DBMS LAB"],
+      Friday:    ["AI", "CRYPT", "DBMS", "PROJECT LAB", "PROJECT LAB", "PROJECT LAB"]
+    };
+
+    const teacherMap = {
+      "SE": "Mrs. M. Sneha",
+      "AI": "Dr. D. Rajasewari",
+      "DBMS": "Dr. A. Suresh",
+      "DBMS LAB": "Mrs. M. Sneha",
+      "CRYPT": "Dr. A. Mahendran",
+      "VE": "Dr. D. Rajasewari",
+      "PROJECT LAB": "Dr. R. Shanthy",
+      "PT": "JANANI",
+      "PR": "Dr. A. Suresh"
+    };
+
+    const substituteAvailability = {
+      "Dr. D. Rajasewari": ["I", "III", "VI"],
+      "Dr. A. Mahendran": ["II", "V"],
+      "Dr. R. Shanthy": ["IV", "VI"],
+      "Dr. K. Kavitha": ["I", "IV", "V"],
+      "Mr. Arjun": ["II", "III"]
+    };
+
+    const periods = ["I", "II", "III", "IV", "V", "VI"];
+
+    const tbody = document.getElementById("timetable");
+
+    for (let day in timetableData) {
+      const tr = document.createElement("tr");
+      const tdDay = document.createElement("td");
+      tdDay.textContent = day;
+      tr.appendChild(tdDay);
+
+      timetableData[day].forEach((subject, index) => {
+        const td = document.createElement("td");
+
+        if (subject) {
+          const teacher = teacherMap[subject] || "Unknown";
+          td.innerHTML = `<strong>${subject}</strong><br><small>${teacher}</small><br><button onclick="markAbsent('${periods[index]}', '${subject}')">Mark Absent</button>`;
+        } else {
+          td.textContent = "-";
+        }
+
+        tr.appendChild(td);
+      });
+
+      tbody.appendChild(tr);
+    }
+
+    function markAbsent(period, subject) {
+      const box = document.getElementById("suggestionBox");
+      const list = document.getElementById("subList");
+      list.innerHTML = "";
+      const available = [];
+
+      for (let teacher in substituteAvailability) {
+        if (substituteAvailability[teacher].includes(period)) {
+          available.push(teacher);
+        }
+      }
+
+      if (available.length) {
+        available.forEach(t => {
+          const li = document.createElement("li");
+          li.textContent = `${t} is available to substitute for ${subject} in period ${period}`;
+          list.appendChild(li);
+        });
+      } else {
+        list.innerHTML = "<li>No substitutes available for this period.</li>";
+      }
+
+      box.style.display = "block";
+      box.scrollIntoView({ behavior: "smooth" });
+    }
+  </script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/service-worker.js')
+      .then(reg => console.log('SW registered!', reg))
+      .catch(err => console.log('SW registration failed!', err));
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,118 @@
+/* Staff Block */
+.staff-block {
+  margin-bottom: 3rem;
+  background: #ffffff;
+  border: 1px solid #ddd;
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.staff-block h3 {
+  margin-bottom: 1rem;
+  color: #004080;
+}
+
+body.dark .staff-block {
+  background: #2b2b2b;
+  border-color: #444;
+}
+
+body.dark .staff-block h3 {
+  color: #66b3ff; /* lighter blue in dark mode */
+}
+
+/* Table */
+.staff-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.staff-table th,
+.staff-table td {
+  border: 1px solid #ccc;
+  padding: 0.75rem;
+  text-align: center;
+}
+
+body.dark .staff-table th,
+body.dark .staff-table td {
+  border-color: #555;
+  color: #f1f1f1; /* make text visible in dark mode */
+}
+
+#c1 {
+  background-color: cadetblue;
+  color: white;
+}
+
+body.dark #c1 {
+  background-color: #004d4d; /* darker teal for header in dark mode */
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: #004080;
+  color: white;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  margin: 0 0.75rem;
+}
+
+.navbar a:hover {
+  text-decoration: underline;
+}
+
+body.dark .navbar {
+  background: #1e1e1e;
+}
+
+body.dark .navbar a {
+  color: #ffcc00;
+}
+
+/* Page Background + Text */
+body {
+  background: #f9f9f9;
+  color: #222;
+  font-family: Arial, sans-serif;
+  transition: background 0.3s, color 0.3s;
+}
+
+body.dark {
+  background: #121212;
+  color: #eaeaea;
+}
+
+/* Toggle Button */
+#toggleMode {
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+
+.staff-table th,
+.staff-table td {
+  border: 1px solid #ccc;
+  padding: 0.75rem;
+  text-align: center;
+}
+
+body.dark .staff-table th,
+body.dark .staff-table td {
+  border-color: #555;
+}
+#c1{
+  background-color: cadetblue;
+}
+
+
